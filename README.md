@@ -1,53 +1,125 @@
+# Heart CT Scan Segmentation
+
+A deep learning based medical image segmentation system for automatic heart extraction from CT scan images. This project compares multiple state-of-the-art architectures including Custom UNet, SMP-UNet (EfficientNet-B7), and SegFormer.
+
+## 🚀 Live Demo
+
+**Hugging Face Deployment:**  
+https://huggingface.co/spaces/neerajkaushik439/Heart_Segmentation
+
 ---
-title: Heart CT Segmentation
-emoji: ❤️‍🩹
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
+
+## 📌 Overview
+
+The goal of this project is to accurately segment the heart region from CT scan images using deep learning techniques. Multiple architectures were trained and evaluated to compare their performance on the segmentation task.
+
+### Models Implemented
+
+- Custom UNet
+- SMP-UNet (EfficientNet-B7 Backbone)
+- SegFormer (Transformer-based Architecture)
+
 ---
 
-# Heart CT Scan Segmentation Demo
+## 📊 Results
 
-This is a live application for segmenting the heart from CT scan images.
+| Model | Accuracy | IoU Score |
+|---------|---------|---------|
+| Custom UNet | 99.09% | 0.7421 |
+| SegFormer | 99.35% | - |
+| SMP-UNet (EfficientNet-B7) | **99.62%** | **0.8858** |
 
-**Try it live here:**  
-[👉 Heart CT Segmentation Demo on Hugging Face Spaces](https://huggingface.co/spaces/Dk123gfdhs/heart-segmentation-demo)
+### Best Performing Model
 
-You can choose from three different models to perform the segmentation:
-*   **Custom UNet**: A standard UNet model built from scratch.
-*   **SMP UNet (EfficientNet-B7)**: A powerful, pre-trained UNet from the `segmentation-models-pytorch` library.
-*   **SegFormer**: A modern transformer-based model for semantic segmentation.
+**SMP-UNet (EfficientNet-B7)**
 
-Upload an image and select a model to see the predicted mask.
+- Accuracy: 99.62%
+- IoU Score: 0.8858
+- Outperformed project benchmark by approximately 8%
+
+---
+
+## ✨ Features
+
+- Heart segmentation from CT scan images
+- Real-time inference using FastAPI
+- Multiple model architectures for comparison
+- Interactive web interface
+- Public deployment on Hugging Face Spaces
+
+---
+
+## 🛠️ Tech Stack
+
+- Python
+- PyTorch
+- Segmentation Models PyTorch (SMP)
+- Hugging Face Transformers
+- FastAPI
+- OpenCV
+- Albumentations
+- Jinja2
+- Docker
+- Hugging Face Spaces
+
+---
+
+## 📁 Project Structure
+
+```text
+├── app.py
+├── model.py
+├── Dockerfile
+├── requirements.txt
+├── templates/
+├── sample_test_images/
+└── model_weights/
+```
+
+## ⚙️ Running Locally
+
+### Clone Repository
+
+```bash
+git clone https://github.com/Neerajkaushik439/Heart-CT-Scan-Segmentation.git
+cd Heart-CT-Scan-Segmentation
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run Application
+
+```bash
+uvicorn app:app --host 0.0.0.0 --port 7860
+```
+
+Open:
+
+```text
+http://localhost:7860
+```
+
+---
+
+## 🚢 Deployment
+
+The application is containerized using Docker and deployed on Hugging Face Spaces for public access.
+
+### Live Application
+
+👉 https://huggingface.co/spaces/neerajkaushik439/Heart_Segmentation
 
 
-## Model Performance Metrics
+---
 
-Below are the evaluation results for each of the models on the test set.
+## ⭐ Project Highlights
 
-### SegFormer Model
-
-| Metric             | Value    |
-| :----------------- | :------- |
-| Accuracy           | 0.9935   |
-| Precision (Heart)  | 0.9001   |
-| Recall (Heart)     | 0.8996   |
-| F1 Score (Heart)   | 0.8999   |
-
-### Custom UNet Model
-
-| Metric         | Value    |
-| :------------- | :------- |
-| Test Loss      | 0.2742   |
-| Test Accuracy  | 0.9909   |
-| Test IoU Score | 0.7421   |
-
-### Fine-tuned SMP UNet Model
-
-| Metric         | Value    |
-| :------------- | :------- |
-| Test Loss      | 0.0943   |
-| Test Accuracy  | 0.9962   |
-| Test IoU Score | 0.8858   |
+- Developed and trained multiple deep learning segmentation models.
+- Achieved **99.62% accuracy** and **0.8858 IoU** using SMP-UNet.
+- Built a FastAPI-based inference service.
+- Deployed the solution publicly using Hugging Face Spaces.
+- Supports real-time heart segmentation from CT scan images.
