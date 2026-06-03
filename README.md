@@ -75,34 +75,6 @@ The goal of this project is to accurately segment the heart region from CT scan 
 ├── sample_test_images/
 └── model_weights/
 ```
-
-## ⚙️ Running Locally
-
-### Clone Repository
-
-```bash
-git clone https://github.com/Neerajkaushik439/Heart-CT-Scan-Segmentation.git
-cd Heart-CT-Scan-Segmentation
-```
-
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Run Application
-
-```bash
-uvicorn app:app --host 0.0.0.0 --port 7860
-```
-
-Open:
-
-```text
-http://localhost:7860
-```
-
 ---
 
 ## 🚢 Deployment
