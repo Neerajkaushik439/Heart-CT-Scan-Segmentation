@@ -26,7 +26,7 @@ The goal of this project is to accurately segment the heart region from CT scan 
 | Model | Accuracy | IoU Score |
 |---------|---------|---------|
 | Custom UNet | 99.09% | 0.7421 |
-| SegFormer | 99.35% | - |
+| SegFormer | 99.35% | 0.8999 |
 | SMP-UNet (EfficientNet-B7) | **99.62%** | **0.8858** |
 
 ### Best Performing Model
